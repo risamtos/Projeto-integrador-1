@@ -1,0 +1,36 @@
+HTML
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de Utilidades - Etapa 1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Central de Utilidades</h1>
+    <p>Ferramentas simples e práticas para resolver situações do dia a dia.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Ferramentas disponíveis</h2>
+      <p>Clique em um botão para executar a ferramenta via janela de diálogo (<code>prompt</code> e <code>alert</code>):</p>
+      <div class="acoes">
+        <button type="button" onclick="executarFerramenta(1)">Calculadora de Descontos</button>
+        <button type="button" onclick="executarFerramenta(2)">Calculadora de Parcelas</button>
+        <button type="button" onclick="executarFerramenta(3)">Simulador de Investimentos</button>
+        <button type="button" onclick="executarFerramenta(4)">Divisor de Despesas</button>
+        <button type="button" onclick="menuPrincipal()">Abrir Menu por Número</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 - Central de Utilidades</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
