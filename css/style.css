@@ -1,706 +1,274 @@
-:root {
-  --bg-page: #f3f6fb;
-  --bg-surface: #ffffff;
-  --bg-soft: #f8fafc;
-  --text-main: #0f172a;
-  --text-muted: #475569;
-  --border-color: #dbe3ef;
-
-  --blue: #1d63ed;
-  --blue-hover: #154ec0;
-  --blue-soft: #eaf1fe;
-
-  --green: #16a34a;
-  --green-soft: #dcfce7;
-
-  --purple: #7c3aed;
-  --purple-soft: #f3e8ff;
-
-  --orange: #ea580c;
-  --orange-soft: #ffedd5;
-
-  --danger: #b91c1c;
-  --danger-bg: #fef2f2;
-  --danger-border: #fecaca;
-
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.07);
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: linear-gradient(135deg, #eef3ff 0%, #f8fafc 45%, #fff7ed 100%);
-  color: var(--text-main);
-  line-height: 1.5;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.container {
-  width: 100%;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* CABEÇALHO */
-.site-header {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border-color);
-  position: sticky;
-  top: 0;
-  z-index: 20;
-}
-
-.header-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 68px;
-  gap: 16px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: var(--text-main);
-  font-weight: 800;
-  font-size: 1.15rem;
-}
-
-.brand-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: var(--blue);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-}
-
-.main-nav {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.nav-link {
-  background: transparent;
-  border: none;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.nav-link:hover {
-  color: var(--text-main);
-  background: var(--bg-soft);
-}
-
-.nav-link.active {
-  color: var(--blue);
-  background: var(--blue-soft);
-}
-
-/* CONTEÚDO PRINCIPAL */
-.main-content {
-  flex: 1;
-  padding: 32px 20px 48px;
-}
-
-.view-section {
-  display: none;
-}
-
-.view-section.active {
-  display: block;
-  animation: fadeIn 0.2s ease;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* HERO */
-.hero-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 28px 32px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 24px;
-}
-
-.hero-card h1 {
-  margin: 0 0 8px;
-  font-size: clamp(1.75rem, 3vw, 2.3rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.hero-subtitle {
-  margin: 0 0 16px;
-  color: var(--text-muted);
-  font-size: 1.05rem;
-}
-
-.hero-accent {
-  width: 64px;
-  height: 5px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--purple), var(--blue));
-}
-
-.illustration-badge {
-  background: var(--bg-soft);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 18px 24px;
-  font-size: 1.8rem;
-  letter-spacing: 6px;
-}
-
-/* CARDS DAS FERRAMENTAS */
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.tool-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.tool-card::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 16px;
-  bottom: 16px;
-  width: 4px;
-  border-radius: 0 4px 4px 0;
-}
-
-.tool-card.accent-blue::before { background: var(--blue); }
-.tool-card.accent-green::before { background: var(--green); }
-.tool-card.accent-purple::before { background: var(--purple); }
-.tool-card.accent-orange::before { background: var(--orange); }
-
-.tool-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
-.card-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: var(--radius-md);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 1.25rem;
-  flex-shrink: 0;
-}
-
-.icon-blue { background: var(--blue-soft); color: var(--blue); }
-.icon-green { background: var(--green-soft); color: var(--green); }
-.icon-purple { background: var(--purple-soft); color: var(--purple); }
-.icon-orange { background: var(--orange-soft); color: var(--orange); }
-
-.tool-card h2 {
-  margin: 14px 0 6px;
-  font-size: 1.2rem;
-}
-
-.tool-card p {
-  margin: 0 0 20px;
-  color: var(--text-muted);
-  font-size: 0.96rem;
-  flex: 1;
-}
-
-/* BOTÕES */
-.btn-primary,
-.btn-secondary,
-.btn-back {
-  font-family: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  border-radius: var(--radius-sm);
-  transition: all 0.2s ease;
-  font-size: 0.95rem;
-}
-
-.btn-primary {
-  background: var(--blue);
-  color: #ffffff;
-  border: none;
-  padding: 11px 18px;
-}
-
-.btn-primary:hover {
-  background: var(--blue-hover);
-}
-
-.btn-secondary {
-  background: var(--blue-soft);
-  color: var(--blue);
-  border: 1px solid #c5dafc;
-  padding: 10px 16px;
-}
-
-.btn-secondary:hover {
-  background: #dbeafe;
-}
-
-.btn-block {
-  width: 100%;
-}
-
-.btn-back {
-  background: transparent;
-  border: none;
-  color: var(--blue);
-  padding: 6px 8px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.btn-back:hover {
-  text-decoration: underline;
-}
-
-/* BARRA SUPERIOR DAS FERRAMENTAS */
-.tools-topbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.tool-switcher {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.chip-btn {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  color: var(--text-muted);
-  padding: 7px 13px;
-  border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.chip-btn:hover {
-  border-color: var(--blue);
-  color: var(--blue);
-}
-
-.chip-btn.active {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #ffffff;
-}
-
-/* WORKSPACE DE CADA FERRAMENTA */
-.tool-workspace {
-  display: none;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  box-shadow: var(--shadow-md);
-}
-
-.tool-workspace.active {
-  display: block;
-  animation: fadeIn 0.2s ease;
-}
-
-.tool-header-inline {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.tool-header-inline h2 {
-  margin: 0;
-  font-size: 1.35rem;
-}
-
-.tool-header-inline p {
-  margin: 2px 0 0;
-  color: var(--text-muted);
-  font-size: 0.94rem;
-}
-
-.workspace-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 28px;
-  align-items: start;
-}
-
-.form-row-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.form-row-expense {
-  display: grid;
-  grid-template-columns: 1.4fr 0.9fr;
-  gap: 14px;
-}
-
-.form-group {
-  margin-bottom: 16px;
-}
-
-.form-group label {
-  display: block;
-  font-weight: 600;
-  font-size: 0.92rem;
-  margin-bottom: 6px;
-  color: var(--text-main);
-}
-
-.form-group input {
-  width: 100%;
-  padding: 11px 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: var(--radius-sm);
-  font-size: 1rem;
-  font-family: inherit;
-  color: var(--text-main);
-  background: #ffffff;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.form-group input:focus {
-  outline: none;
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(29, 99, 237, 0.14);
-}
-
-.form-group input.input-invalid {
-  border-color: var(--danger);
-  background: #fffafa;
-}
-
-.feedback-error {
-  display: none;
-  background: var(--danger-bg);
-  border: 1px solid var(--danger-border);
-  color: var(--danger);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  margin-bottom: 14px;
-}
-
-.feedback-error.visible {
-  display: block;
-}
-
-/* DIVISOR DE DESPESAS: LISTA E REMOÇÃO */
-.expense-add-box {
-  margin-bottom: 12px;
-}
-
-.expenses-list-box {
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  background: var(--bg-soft);
-  padding: 14px;
-  margin-bottom: 18px;
-}
-
-.expenses-list-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-
-.expenses-list-header h3 {
-  margin: 0;
-  font-size: 0.95rem;
-}
-
-.badge-count {
-  background: #e2e8f0;
-  color: var(--text-main);
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 2px 9px;
-  border-radius: 999px;
-}
-
-.expenses-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  max-height: 220px;
-  overflow-y: auto;
-}
-
-.expense-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: #ffffff;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: 9px 12px;
-  margin-bottom: 8px;
-}
-
-.expense-item:last-child {
-  margin-bottom: 0;
-}
-
-.expense-info {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.expense-desc {
-  font-weight: 600;
-  font-size: 0.94rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.expense-val {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-.btn-remove {
-  background: transparent;
-  border: 1px solid #fecaca;
-  color: var(--danger);
-  border-radius: 6px;
-  padding: 5px 9px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.btn-remove:hover {
-  background: var(--danger-bg);
-}
-
-.empty-expenses {
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  padding: 12px 6px;
-}
-
-/* PAINEL DE RESULTADO */
-.result-panel {
-  background: var(--bg-soft);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 20px;
-}
-
-.result-badge {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--green-soft);
-  color: #14532d;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  margin-bottom: 16px;
-}
-
-.check-circle {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--green);
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.result-badge h3 {
-  margin: 0;
-  font-size: 1rem;
-}
-
-.result-placeholder {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.93rem;
-}
-
-.result-line {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid #e2e8f0;
-  font-size: 0.96rem;
-}
-
-.result-highlight {
-  margin-top: 12px;
-  padding: 14px;
-  border-radius: var(--radius-sm);
-  background: var(--blue-soft);
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.result-highlight span:first-child {
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.result-highlight .highlight-value {
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: var(--blue);
-}
-
-.result-subbox {
-  margin-top: 14px;
-  background: #ffffff;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-.result-subbox ul {
-  margin: 6px 0 0;
-  padding-left: 18px;
-}
-
-/* SOBRE & RODAPÉ */
-.about-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  box-shadow: var(--shadow-sm);
-}
-
-.about-card h2 {
-  margin-top: 0;
-}
-
-.site-footer {
-  background: #e9eff8;
-  border-top: 1px solid var(--border-color);
-  padding: 16px 0;
-  text-align: center;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-.site-footer p {
-  margin: 0;
-}
-
-/* RESPONSIVIDADE */
-@media (max-width: 820px) {
-  .workspace-grid,
-  .cards-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-card {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 22px;
-  }
-}
-
-@media (max-width: 560px) {
-  .header-content {
-    flex-direction: column;
-    justify-content: center;
-    padding: 10px 0;
-  }
-
-  .form-row-2,
-  .form-row-expense {
-    grid-template-columns: 1fr;
-  }
-
-  .tool-workspace {
-    padding: 18px;
-  }
-}
-}
+DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de Utilidades - Entrega 3</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="container cabecalho-interno">
+      <div class="identidade">
+        <span class="icone-logo" aria-hidden="true">🧮</span>
+        <div>
+          <h1>Central de Utilidades</h1>
+          <p>Ferramentas simples e práticas para resolver situações do dia a dia.</p>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="#topo">Início</a>
+        <a href="#ferramentas">Ferramentas</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo" class="container principal">
+    <section class="intro-ferramentas" id="ferramentas">
+      <h2>Ferramentas da Central</h2>
+      <p>Preencha os formulários abaixo para calcular diretamente na página.</p>
+
+      <div class="atalhos-grid">
+        <a href="#card-descontos" class="atalho-item">
+          <strong>Calculadora de Descontos</strong>
+          <span>Economia e preço final</span>
+        </a>
+        <a href="#card-parcelas" class="atalho-item">
+          <strong>Calculadora de Parcelas</strong>
+          <span>Parcelamento sem juros</span>
+        </a>
+        <a href="#card-investimentos" class="atalho-item">
+          <strong>Simulador de Investimentos</strong>
+          <span>Evolução mensal com aportes</span>
+        </a>
+        <a href="#card-despesas" class="atalho-item">
+          <strong>Divisor de Despesas</strong>
+          <span>Conta compartilhada</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 1. Calculadora de Descontos -->
+    <section id="card-descontos" class="ferramenta-bloco">
+      <header class="bloco-topo">
+        <span class="selo">%</span>
+        <div>
+          <h2>Calculadora de Descontos</h2>
+          <p>Descubra quanto você economiza e o preço final de uma compra.</p>
+        </div>
+      </header>
+
+      <div class="bloco-conteudo">
+        <form id="form-descontos" class="form-ferramenta" novalidate>
+          <div class="grupo-campo">
+            <label for="desc-preco">Preço original (R$)</label>
+            <input type="number" id="desc-preco" step="0.01" min="0.01" placeholder="Ex.: 200.00" />
+          </div>
+
+          <div class="grupo-campo">
+            <label for="desc-percentual">Desconto (%)</label>
+            <input type="number" id="desc-percentual" step="0.01" min="0" max="100" placeholder="Ex.: 15" />
+          </div>
+
+          <div class="botoes-acao">
+            <button type="submit" class="btn principal">Calcular Desconto</button>
+            <button type="reset" id="reset-descontos" class="btn secundario">Limpar</button>
+          </div>
+
+          <p id="erro-descontos" class="aviso-erro" role="alert"></p>
+        </form>
+
+        <aside class="caixa-resultado" aria-live="polite">
+          <h3>Resultado</h3>
+          <p id="placeholder-descontos" class="texto-apoio">Aguardando cálculo.</p>
+          <dl id="saida-descontos" class="lista-valores escondido">
+            <div><dt>Preço original:</dt><dd id="out-desc-preco">-</dd></div>
+            <div><dt>Desconto aplicado:</dt><dd id="out-desc-perc">-</dd></div>
+            <div><dt>Valor economizado:</dt><dd id="out-desc-economia">-</dd></div>
+            <div class="linha-destaque"><dt>Preço final:</dt><dd id="out-desc-final">-</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Calculadora de Parcelas -->
+    <section id="card-parcelas" class="ferramenta-bloco">
+      <header class="bloco-topo">
+        <span class="selo">💳</span>
+        <div>
+          <h2>Calculadora de Parcelas</h2>
+          <p>Calcule o valor de cada parcela de uma compra sem juros.</p>
+        </div>
+      </header>
+
+      <div class="bloco-conteudo">
+        <form id="form-parcelas" class="form-ferramenta" novalidate>
+          <div class="grupo-campo">
+            <label for="parc-valor">Valor total da compra (R$)</label>
+            <input type="number" id="parc-valor" step="0.01" min="0.01" placeholder="Ex.: 1200.00" />
+          </div>
+
+          <div class="grupo-campo">
+            <label for="parc-qtd">Quantidade de parcelas</label>
+            <input type="number" id="parc-qtd" step="1" min="1" placeholder="Ex.: 6" />
+          </div>
+
+          <div class="botoes-acao">
+            <button type="submit" class="btn principal">Calcular Parcelas</button>
+            <button type="reset" id="reset-parcelas" class="btn secundario">Limpar</button>
+          </div>
+
+          <p id="erro-parcelas" class="aviso-erro" role="alert"></p>
+        </form>
+
+        <aside class="caixa-resultado" aria-live="polite">
+          <h3>Resultado</h3>
+          <p id="placeholder-parcelas" class="texto-apoio">Aguardando cálculo.</p>
+          <dl id="saida-parcelas" class="lista-valores escondido">
+            <div><dt>Valor total:</dt><dd id="out-parc-total">-</dd></div>
+            <div><dt>Quantidade de parcelas:</dt><dd id="out-parc-qtd">-</dd></div>
+            <div class="linha-destaque"><dt>Valor de cada parcela:</dt><dd id="out-parc-valor">-</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. Simulador de Investimentos -->
+    <section id="card-investimentos" class="ferramenta-bloco">
+      <header class="bloco-topo">
+        <span class="selo">📈</span>
+        <div>
+          <h2>Simulador de Investimentos</h2>
+          <p>Simule o crescimento de um investimento ao longo dos meses.</p>
+        </div>
+      </header>
+
+      <div class="bloco-conteudo">
+        <form id="form-investimentos" class="form-ferramenta" novalidate>
+          <div class="grade-2col">
+            <div class="grupo-campo">
+              <label for="inv-inicial">Investimento inicial (R$)</label>
+              <input type="number" id="inv-inicial" step="0.01" min="0" placeholder="Ex.: 1000.00" />
+            </div>
+
+            <div class="grupo-campo">
+              <label for="inv-aporte">Aporte mensal (R$)</label>
+              <input type="number" id="inv-aporte" step="0.01" min="0" placeholder="Ex.: 200.00" />
+            </div>
+
+            <div class="grupo-campo">
+              <label for="inv-taxa">Taxa de rendimento mensal (%)</label>
+              <input type="number" id="inv-taxa" step="0.01" min="0" placeholder="Ex.: 1.00" />
+            </div>
+
+            <div class="grupo-campo">
+              <label for="inv-meses">Período (meses)</label>
+              <input type="number" id="inv-meses" step="1" min="1" placeholder="Ex.: 12" />
+            </div>
+          </div>
+
+          <div class="botoes-acao">
+            <button type="submit" class="btn principal">Simular Investimento</button>
+            <button type="reset" id="reset-investimentos" class="btn secundario">Limpar</button>
+          </div>
+
+          <p id="erro-investimentos" class="aviso-erro" role="alert"></p>
+        </form>
+
+        <aside class="caixa-resultado" aria-live="polite">
+          <h3>Resultado da Simulação</h3>
+          <p id="placeholder-investimentos" class="texto-apoio">Aguardando simulação.</p>
+          <dl id="saida-investimentos" class="lista-valores escondido">
+            <div class="linha-destaque"><dt>Saldo final:</dt><dd id="out-inv-saldo">-</dd></div>
+            <div><dt>Total investido:</dt><dd id="out-inv-total">-</dd></div>
+            <div><dt>Rendimento obtido:</dt><dd id="out-inv-rendimento">-</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. Divisor de Despesas (Base estrutural para a continuação da Entrega 3) -->
+    <section id="card-despesas" class="ferramenta-bloco">
+      <header class="bloco-topo">
+        <span class="selo">👥</span>
+        <div>
+          <h2>Divisor de Despesas</h2>
+          <p>Gerencie despesas na lista e calcule quanto cada pessoa paga.</p>
+        </div>
+      </header>
+
+      <div class="bloco-conteudo">
+        <div class="coluna-esquerda-despesas">
+          <form id="form-add-despesa" class="form-ferramenta" novalidate>
+            <div class="grade-2col">
+              <div class="grupo-campo">
+                <label for="desp-descricao">Descrição</label>
+                <input type="text" id="desp-descricao" placeholder="Ex.: Almoço" />
+              </div>
+
+              <div class="grupo-campo">
+                <label for="desp-valor">Valor (R$)</label>
+                <input type="number" id="desp-valor" step="0.01" min="0.01" placeholder="Ex.: 80.00" />
+              </div>
+            </div>
+
+            <div class="botoes-acao">
+              <button type="submit" class="btn principal">Adicionar Despesa</button>
+            </div>
+            <p id="erro-add-despesa" class="aviso-erro" role="alert"></p>
+          </form>
+
+          <div class="area-lista-despesas">
+            <h3>Despesas incluídas</h3>
+            <ul id="lista-despesas-dom" class="lista-itens">
+              <li class="item-vazio">Nenhuma despesa cadastrada.</li>
+            </ul>
+          </div>
+
+          <form id="form-dividir-conta" class="form-ferramenta" novalidate>
+            <div class="grupo-campo">
+              <label for="desp-pessoas">Quantidade de pessoas</label>
+              <input type="number" id="desp-pessoas" step="1" min="1" value="1" />
+            </div>
+
+            <div class="botoes-acao">
+              <button type="submit" class="btn principal">Dividir Despesas</button>
+            </div>
+            <p id="erro-dividir-conta" class="aviso-erro" role="alert"></p>
+          </form>
+        </div>
+
+        <aside class="caixa-resultado" aria-live="polite">
+          <h3>Resultado</h3>
+          <dl class="lista-valores">
+            <div><dt>Total das despesas:</dt><dd id="out-desp-total">R$ 0,00</dd></div>
+            <div><dt>Quantidade de pessoas:</dt><dd id="out-desp-pessoas">1</dd></div>
+            <div class="linha-destaque"><dt>Valor por pessoa:</dt><dd id="out-desp-pessoa">R$ 0,00</dd></div>
+          </dl>
+          <div class="bloco-detalhe">
+            <h4>Detalhamento das despesas</h4>
+            <ul id="out-desp-detalhe" class="lista-detalhe">
+              <li>Sem despesas cadastradas.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="sobre" class="sobre-bloco">
+      <h2>Sobre</h2>
+      <p>
+        Projeto Integrador de Programação Web I — Central de Utilidades (Entrega 3: DOM, Eventos e Formulários).
+      </p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>&copy; 2026 - Central de Utilidades</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
