@@ -1,4 +1,3 @@
-
 'use strict';
 
 // Formata valores monetários no padrão brasileiro.
