@@ -1,5 +1,3 @@
-'use strict';
-
 // Formata valores monetários no padrão brasileiro.
 const moeda = valor => valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const obter = id => document.getElementById(id);
