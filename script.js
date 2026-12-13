@@ -137,4 +137,4 @@ atualizarDespesas();
   if (botao) {
     botao.addEventListener("click", abrirMenuEntrega1);
   }
-});
+);
