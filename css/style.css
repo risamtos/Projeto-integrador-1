@@ -1,4 +1,3 @@
-
 :root {
   --fundo: #f3f6fb;
   --branco: #ffffff;
@@ -355,3 +354,4 @@ footer {
   .grade {
     grid-template-columns: 1fr;
   }
+}
