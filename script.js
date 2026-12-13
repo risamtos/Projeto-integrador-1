@@ -19,7 +19,7 @@ obter('formDesconto').addEventListener('submit', evento => {
   if (!Number.isFinite(preco) || preco <= 0 || !Number.isFinite(percentual) || percentual < 0 || percentual > 100) {
     mostrarResultado(resultado, 'Informe um preço maior que zero e um desconto entre 0% e 100%.', true);
     return;
-  }
+  }}
   const economia = preco * percentual / 100;
   const precoFinal = preco - economia;
   mostrarResultado(resultado, `<div class="linha"><span>Preço original:</span><strong>${moeda(preco)}</strong></div><div class="linha"><span>Desconto (${percentual}%):</span><strong>${moeda(economia)}</strong></div><div class="linha destaque"><span>Preço final:</span><strong>${moeda(precoFinal)}</strong></div>`);
